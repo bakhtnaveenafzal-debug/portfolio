@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakhtawar Naveen | Research & Strategy Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #c9a227;
+            --accent-hover: #b8941d;
+            --text: #333;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --border: #e5e5e5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-content .highlight {
+            color: var(--accent);
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .stat h3 {
+            font-size: 2rem;
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .stat p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+        
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .expertise-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .expertise-card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+        
+        .expertise-card .num {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .expertise-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .expertise-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .projects {
+            background: var(--white);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .project-card {
+            background: var(--bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .project-card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .project-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+        }
+        
+        .project-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.2rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-header h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .project-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .project-body {
+            padding: 0 1.5rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .project-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .project-skills {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        
+        .skill-tag {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 0.4rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .education {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 3rem;
+        }
+        
+        .education h2 {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .edu-item h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .edu-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .contact {
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .contact > p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-box {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .contact-row strong {
+            color: var(--primary);
+        }
+        
+        .contact-note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Bakhtawar Naveen</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <h1>Research-Driven.<br>Analytically <span class="highlight">Rigorous.</span><br>Multidisciplinary.</h1>
+            <p>BS Economics (NUST) specializing in quantitative research, business strategy, TQM case studies, development economics, and socio-legal analysis.</p>
+            
+            <div class="hero-badges">
+                <span class="badge">Quantitative Research</span>
+                <span class="badge">Business Strategy</span>
+                <span class="badge">TQM Analysis</span>
+                <span class="badge">Legal Research</span>
+            </div>
+            
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>11+</h3>
+                    <p>Academic & Professional Projects</p>
+                </div>
+                <div class="stat">
+                    <h3>6</h3>
+                    <p>Disciplines Covered</p>
+                </div>
+                <div class="stat">
+                    <h3>3</h3>
+                    <p>Corporate TQM Case Studies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise">
+        <div class="section-header">
+            <h2>Areas of Expertise</h2>
+            <p>Multidisciplinary services for research, strategy, and academic projects</p>
+        </div>
+        
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <div class="num">01</div>
+                <h3>Quantitative Research & Statistics</h3>
+                <p>Regression modeling, survey analysis using ESS data, ICER calculations, health production functions, and statistical reporting using Stata and R Studio.</p>
+            </div>
+            
+            <div class="expertise-card">
+                <div class="num">02</div>
+                <h3>Business Strategy & Entrepreneurship</h3>
+                <p>Full business plans, SWOT/PESTEL/Porter's Five Forces frameworks, financial projections, SDG-aligned strategy, and market research with primary data collection.</p>
+            </div>
+            
+            <div class="expertise-card">
+                <div class="num">03</div>
+                <h3>Total Quality Management (TQM)</h3>
+                <p>EFQM 2020 analysis, Deming's 14 Points application, PDCA and Six Sigma (DMAIC) integration for corporate diagnostics in logistics, aviation, and energy sectors.</p>
+            </div>
+            
+            <div class="expertise-card">
+                <div class="num">04</div>
+                <h3>Development Economics & Policy</h3>
+                <p>Political economy analysis, inequality research, justice frameworks (Rawls/Sen), mixed-methods proposals, and fiscal policy evaluation using World Bank/UNDP data.</p>
+            </div>
+            
+            <div class="expertise-card">
+                <div class="num">05</div>
+                <h3>Socio-Cultural & Digital Research</h3>
+                <p>Digital ethnography, performance theory, semiotics, content analysis of social media phenomena, and critical theory application to modern cultural practices.</p>
+            </div>
+            
+            <div class="expertise-card">
+                <div class="num">06</div>
+                <h3>Legal Research & Corporate Advisory</h3>
+                <p>Contract law analysis (UCTA 1977), corporate governance (CA 2006), insolvency strategy, exclusion clause review, and legal memoranda with OSCOLA citation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+            <p>A curated selection of academic and professional work across disciplines</p>
+        </div>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Quantitative Research</span>
+                    <h3>Subjective Well-Being & Immigration Attitudes</h3>
+                    <div class="project-meta">Freie Universitat Berlin | Sociology | 3,301 words</div>
+                </div>
+                <div class="project-body">
+                    Quantitative term paper using European Social Survey (ESS) 2018 data (N=30,692). Employed weighted linear regression, VIF testing, and density scatterplots to confirm a statistically significant positive correlation between life satisfaction and pro-immigration attitudes (p&lt;0.01).
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">R</span>
+                        <span class="skill-tag">Regression</span>
+                        <span class="skill-tag">Survey Data</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Business Strategy</span>
+                    <h3>Wayne Apparel: Strategic Growth & SDG Alignment</h3>
+                    <div class="project-meta">NUST Business School | BBA Final Year Project</div>
+                </div>
+                <div class="project-body">
+                    Comprehensive entrepreneurial business plan for a sustainable e-commerce fashion startup. Includes primary research (300+ surveys), SWOT/PESTEL/Porter's Five Forces, financial modeling (PKR 4.67M revenue projection, breakeven Month 5), and SDG alignment (SDG 8, 12, 14, 17).
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">Business Plan</span>
+                        <span class="skill-tag">Financial Modeling</span>
+                        <span class="skill-tag">Market Research</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">TQM Case Study</span>
+                    <h3>TQM Implementation at DP World (UAE)</h3>
+                    <div class="project-meta">HBMSU | QLTY633 Virtual Lab</div>
+                </div>
+                <div class="project-body">
+                    Applied EFQM 2020 Excellence Model and Deming's 14 Points to evaluate DP World's shift from reactive logistics to proactive quality management. Analyzed IoT tracking, AI predictive maintenance, and PDCA cycles across 82 global terminals. Proposed UAE National Quality Partnership for SME integration.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">EFQM 2020</span>
+                        <span class="skill-tag">Deming</span>
+                        <span class="skill-tag">PDCA</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">TQM Case Study</span>
+                    <h3>TQM Implementation at Emirates Airline</h3>
+                    <div class="project-meta">HBMSU | QLTY633 Virtual Lab</div>
+                </div>
+                <div class="project-body">
+                    Evaluated Emirates' TQM maturity through RADAR logic and Deming/Juran frameworks. Assessed predictive maintenance, 4.5M training hours, and 99% technical dispatch reliability. Identified supply chain localization gaps and proposed a "Quality Mentor" system for UAE-based SMEs.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">RADAR Logic</span>
+                        <span class="skill-tag">Aviation Ops</span>
+                        <span class="skill-tag">Policy</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">TQM Case Study</span>
+                    <h3>TQM Implementation at ADNOC</h3>
+                    <div class="project-meta">HBMSU | QLTY633 Virtual Lab</div>
+                </div>
+                <div class="project-body">
+                    Analyzed ADNOC's Zero-Defect HSE policy through Six Sigma DMAIC and Crosby's philosophy. Evaluated Panorama Digital Command Centre and CCUS projects. Proposed the "Kaizen Rig Initiative" — a digital suggestion app to decentralize excellence to frontline operators.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">Six Sigma</span>
+                        <span class="skill-tag">DMAIC</span>
+                        <span class="skill-tag">Energy Sector</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Health Economics</span>
+                    <h3>Health Production Optimization</h3>
+                    <div class="project-meta">PUBH609 | Virtual Lab Simulation</div>
+                </div>
+                <div class="project-body">
+                    Analyzed surgical bottlenecks through three production scenarios. Calculated ICER ($13,333 per additional surgery) and applied the Law of Diminishing Marginal Returns to argue for a balanced labor-capital mix. Proposed a disruptive value-based production model using predictive analytics.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">ICER Analysis</span>
+                        <span class="skill-tag">Cost-Effectiveness</span>
+                        <span class="skill-tag">Health Econ</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Socio-Cultural Research</span>
+                    <h3>Digital Rituals: Social Media & Cultural Performance</h3>
+                    <div class="project-meta">Sociology | Research Paper</div>
+                </div>
+                <div class="project-body">
+                    Theoretical analysis of social media as ritualized cultural performance using Goffman's dramaturgy, Alexander's cultural pragmatics, and Barthes' semiotics. Examines viral challenges, digital activism, and online mourning as identity-constructing rituals with critique of algorithmic bias.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">Critical Theory</span>
+                        <span class="skill-tag">Digital Ethnography</span>
+                        <span class="skill-tag">Semiotics</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Development Economics</span>
+                    <h3>Economic Disparity, Governance & Justice in Pakistan</h3>
+                    <div class="project-meta">Research Project Proposal</div>
+                </div>
+                <div class="project-body">
+                    Mixed-methods proposal examining structural inequality through political economy and normative justice frameworks. Integrates Rawlsian fairness, Sen's capability approach, and Islamic distributive justice to evaluate governance failures, elite capture, and fiscal policy using World Bank/UNDP indicators.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">Political Economy</span>
+                        <span class="skill-tag">Justice Theory</span>
+                        <span class="skill-tag">Policy Analysis</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Legal Research</span>
+                    <h3>Legal Strategy Review: Paper Trail Ltd</h3>
+                    <div class="project-meta">Advisory Memorandum | UK Corporate & Contract Law</div>
+                </div>
+                <div class="project-body">
+                    Legal advisory analyzing exclusion clause enforceability under UCTA 1977, share allotment governance under CA 2006, and insolvency exposure under IA 1986. Delivered strategic risk mitigation for B2B contractual rigor and corporate veil protection with full OSCOLA citation.
+                </div>
+                <div class="project-footer">
+                    <div class="project-skills">
+                        <span class="skill-tag">Contract Law</span>
+                        <span class="skill-tag">Corporate Governance</span>
+                        <span class="skill-tag">OSCOLA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>Skills & Methodologies</h2>
+            <p>Tools, frameworks, and methods applied across projects</p>
+        </div>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Technical Tools</h4>
+                <ul class="skill-list">
+                    <li>Stata</li>
+                    <li>R Studio</li>
+                    <li>Microsoft Teams / Slack / Zoom</li>
+                    <li>Shopify (E-commerce)</li>
+                    <li>Excel Financial Modeling</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>Research Methods</h4>
+                <ul class="skill-list">
+                    <li>Regression Analysis</li>
+                    <li>Survey Design & Analysis</li>
+                    <li>Content Analysis</li>
+                    <li>Digital Ethnography</li>
+                    <li>Case Study Method</li>
+                    <li>ICER / Cost-Effectiveness Analysis</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>Analytical Frameworks</h4>
+                <ul class="skill-list">
+                    <li>EFQM 2020 Excellence Model</li>
+                    <li>Deming's 14 Points</li>
+                    <li>SWOT / PESTEL / Porter's Five Forces</li>
+                    <li>Business Model Canvas</li>
+                    <li>Rawlsian & Sen Justice Theory</li>
+                    <li>Six Sigma (DMAIC)</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category">
+                <h4>Industries Covered</h4>
+                <ul class="skill-list">
+                    <li>Logistics & Ports (DP World)</li>
+                    <li>Aviation (Emirates)</li>
+                    <li>Oil & Gas (ADNOC)</li>
+                    <li>E-Commerce / Fashion</li>
+                    <li>Healthcare Economics</li>
+                    <li>Legal Services</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="education">
+            <h2>Education & Credentials</h2>
+            <div class="edu-grid">
+                <div class="edu-item">
+                    <h4>BS Economics</h4>
+                    <p>NUST Islamabad<br>2021 - 2025</p>
+                </div>
+                <div class="edu-item">
+                    <h4>Public Speaking & Communication</h4>
+                    <p>Yale University<br>2023</p>
+                </div>
+                <div class="edu-item">
+                    <h4>Introduction to Journalism</h4>
+                    <p>University of Michigan<br>2022</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Let's Work Together</h2>
+        <p>Need rigorous research, strategic analysis, or academic writing?</p>
+        
+        <div class="contact-box">
+            <div class="contact-info">
+                <div class="contact-row">
+                    <strong>Email:</strong> bakhtawar.naveen@email.com
+                </div>
+                <div class="contact-row">
+                    <strong>Phone:</strong> +92 308 6936 203
+                </div>
+                <div class="contact-row">
+                    <strong>Location:</strong> Multan, Pakistan (Remote/Global)
+                </div>
+            </div>
+            
+            <div class="btn-group" style="justify-content: center;">
+                <a href="mailto:bakhtawar.naveen@email.com" class="btn btn-primary">Send Email</a>
+            </div>
+            
+            <div class="contact-note">
+                Available for freelance research, business planning, data analysis, and academic writing projects.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>2026 Bakhtawar Naveen. Portfolio built for freelance client outreach.</p>
+    </footer>
+
+</body>
+</html>
